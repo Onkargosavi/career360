@@ -29,52 +29,77 @@ const careerTracks = [
   'DevOps Engineering',
 ];
 
+const capabilities = [
+  {
+    icon: Compass,
+    title: 'Career Explorer & Finder',
+    desc: 'Compare required technical skills, tools, and portfolio projects across 10+ careers or take the interest quiz.',
+  },
+  {
+    icon: ClipboardCheck,
+    title: 'Skill Assessments',
+    desc: 'Take Beginner to Advanced quizzes—curated or AI-generated—with secure backend evaluation.',
+  },
+  {
+    icon: Map,
+    title: 'Personalized Roadmaps',
+    desc: 'Follow stage-by-stage study plans built around your skill gaps and verified official documentation.',
+  },
+  {
+    icon: FileText,
+    title: 'AI Resume Analyzer',
+    desc: 'Upload your PDF resume for real text extraction, missing skill alerts, and job description matching.',
+  },
+  {
+    icon: Mic,
+    title: 'AI Mock Interviews',
+    desc: 'Practice Technical, HR, Behavioral, and Scenario interviews with rubric-based Gemini evaluation.',
+  },
+  {
+    icon: Briefcase,
+    title: 'Job Matches & Tracker',
+    desc: 'Discover opportunities ranked by your verified skill overlap and track every application stage.',
+  },
+];
+
 const workflowSteps = [
   {
     step: '01',
-    title: 'Explore & Select a Track',
-    desc: 'Browse 10+ career paths or complete the Career Finder questionnaire for tailored explanations.',
+    title: 'Explore & Select',
+    desc: 'Choose a career track aligned with your goals and education.',
     icon: Compass,
   },
   {
     step: '02',
-    title: 'Verify Your Skill Level',
-    desc: 'Take backend-graded quizzes across Beginner to Advanced levels to uncover exact skill gaps.',
+    title: 'Assess & Spot Gaps',
+    desc: 'Verify your real skill level with backend-graded quizzes.',
     icon: Target,
   },
   {
     step: '03',
-    title: 'Follow Your Roadmap',
-    desc: 'Work through structured stages, curated official docs, and practical portfolio tasks.',
+    title: 'Build & Follow Roadmap',
+    desc: 'Complete prioritized study stages and hands-on tasks.',
     icon: Layers,
   },
   {
     step: '04',
-    title: 'Refine, Practice & Apply',
-    desc: 'Analyze your PDF resume, practice AI mock interviews, and track matched job applications.',
+    title: 'Interview & Apply',
+    desc: 'Polish your resume, practice mock interviews, and apply.',
     icon: BarChart3,
   },
 ];
 
-const readinessWeights = [
-  { label: 'Technical Skill Mastery', weight: 40 },
-  { label: 'Practical Projects', weight: 20 },
-  { label: 'Resume Quality', weight: 15 },
-  { label: 'Mock Interview Performance', weight: 15 },
-  { label: 'Learning Roadmap Completion', weight: 10 },
-];
-
 export const LandingPage = () => {
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-slate-900 selection:bg-[#D4A853]/25 selection:text-[#0B132B]">
+    <div className="min-h-screen bg-[#FAF9F6] text-slate-900 selection:bg-[#D4A853]/25 selection:text-[#0B132B] overflow-x-hidden">
       {/* Top Navbar */}
       <header className="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-3 shrink-0">
+          <Link to="/" className="flex items-center gap-3 shrink-0 group">
             <img
               src="/logo.jpg"
               alt="Career 360 AI Logo"
-              className="w-10 h-10 rounded-xl object-cover bg-white border border-slate-200 shadow-sm"
+              className="w-10 h-10 rounded-xl object-cover bg-white border border-slate-200 shadow-sm group-hover:scale-105 transition-transform"
             />
             <div className="leading-none">
               <span className="font-extrabold text-lg tracking-tight text-[#0B132B]">
@@ -121,21 +146,22 @@ export const LandingPage = () => {
         </div>
       </header>
 
-      {/* Deep Midnight Navy Hero */}
+      {/* Deep Midnight Navy Hero with Animated 360° Career Orbit */}
       <section className="relative bg-[#0B132B] text-white overflow-hidden">
         <div
-          className="pointer-events-none absolute inset-0 opacity-20"
+          className="pointer-events-none absolute inset-0 opacity-25"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 18% 20%, #D4A853 0%, transparent 42%), radial-gradient(circle at 85% 75%, #1E3A8A 0%, transparent 45%)',
+              'radial-gradient(circle at 15% 25%, #D4A853 0%, transparent 40%), radial-gradient(circle at 82% 65%, #1D4ED8 0%, transparent 45%)',
           }}
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative grid lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 text-center lg:text-left">
+          {/* Left Copy */}
+          <div className="lg:col-span-6 text-center lg:text-left animate-fade-up">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#D4A853]/40 text-[#E6C27A] text-xs font-semibold mb-6">
               <Award className="w-3.5 h-3.5" />
-              Built for Engineering Students, Graduates & Freshers
+              Built for Students, Graduates & Freshers
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
@@ -143,16 +169,15 @@ export const LandingPage = () => {
               <span className="text-[#E2B866]">Learning to Hired</span>
             </h1>
 
-            <p className="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Explore structured career tracks, benchmark your skills with backend-graded quizzes,
-              close knowledge gaps with a personalized roadmap, analyze your PDF resume, and
-              practice AI mock interviews in one unified platform.
+            <p className="mt-6 text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Explore 10+ career tracks, verify your knowledge with backend-graded quizzes, follow a
+              personalized learning roadmap, analyze your PDF resume, and practice AI mock interviews.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-4">
               <Link
                 to="/register"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#D4A853] hover:bg-[#C3963F] text-[#0B132B] font-bold text-sm sm:text-base transition shadow-lg shadow-black/20"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#D4A853] hover:bg-[#C3963F] text-[#0B132B] font-bold text-sm sm:text-base transition-all hover:scale-[1.02] shadow-lg shadow-black/25"
               >
                 Create Free Student Account
                 <ArrowRight className="w-4 h-4" />
@@ -170,7 +195,7 @@ export const LandingPage = () => {
                 <CheckCircle2 className="w-4 h-4 text-[#D4A853]" /> Transparent Readiness Score
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#D4A853]" /> Gemini AI Evaluation
+                <CheckCircle2 className="w-4 h-4 text-[#D4A853]" /> Gemini AI Coaching
               </span>
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#D4A853]" /> Real Database Tracking
@@ -178,82 +203,76 @@ export const LandingPage = () => {
             </div>
           </div>
 
-          {/* Right Column: Brand Card + Readiness Breakdown */}
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-white text-slate-900 p-6 sm:p-7 shadow-2xl border border-[#D4A853]/30">
-              <div className="flex items-center gap-4 pb-5 border-b border-slate-100">
+          {/* Right Animated 360° Career Orbit */}
+          <div className="lg:col-span-6 flex items-center justify-center py-6">
+            <div className="relative w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] flex items-center justify-center">
+              {/* Outer Counter-Rotating Dashed Ring */}
+              <div className="absolute inset-0 rounded-full border border-dashed border-[#D4A853]/40 animate-spin-reverse-slow" />
+
+              {/* Inner Rotating Ring with Gold Nodes */}
+              <div className="absolute inset-7 rounded-full border border-white/15 animate-spin-slow">
+                <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#D4A853] shadow-[0_0_12px_#D4A853]" />
+                <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#D4A853] shadow-[0_0_12px_#D4A853]" />
+              </div>
+
+              {/* Soft Golden Halo */}
+              <div className="absolute w-48 h-48 rounded-full bg-[#D4A853]/15 blur-2xl" />
+
+              {/* Center Floating Brand Emblem */}
+              <div className="relative z-10 w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-white p-2 shadow-2xl border-2 border-[#D4A853]/60 animate-float flex items-center justify-center">
                 <img
                   src="/logo.jpg"
-                  alt="Career 360 AI Emblem"
-                  className="w-16 h-16 rounded-2xl object-cover border border-slate-200 bg-white p-1 shrink-0"
+                  alt="Career 360 AI"
+                  className="w-full h-full object-contain rounded-2xl"
                 />
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#B4833E]">
-                    Transparent Scoring
-                  </span>
-                  <h2 className="text-lg font-extrabold text-[#0B132B]">
-                    Readiness Score Formula
-                  </h2>
-                  <p className="text-xs text-slate-500">Computed from your verified activity</p>
-                </div>
               </div>
 
-              <div className="space-y-3.5 mt-5">
-                {readinessWeights.map((item) => (
-                  <div key={item.label}>
-                    <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
-                      <span>{item.label}</span>
-                      <span className="text-[#0B132B] font-bold">{item.weight}%</span>
-                    </div>
-                    <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#0B132B] to-[#B4833E]"
-                        style={{ width: `${item.weight * 2.2}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
+              {/* Floating Orbital Badges */}
+              <div className="absolute -top-2 left-2 sm:left-4 z-20 px-3.5 py-2 rounded-xl bg-white text-[#0B132B] shadow-xl border border-[#D4A853]/40 flex items-center gap-2 animate-float">
+                <ClipboardCheck className="w-4 h-4 text-[#B4833E]" />
+                <span className="text-xs font-bold">Skill Quizzes</span>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-slate-100 grid grid-cols-3 gap-3 text-center">
-                <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-slate-200/70">
-                  <p className="text-lg font-extrabold text-[#0B132B]">10+</p>
-                  <p className="text-[11px] font-medium text-slate-500">Career Tracks</p>
-                </div>
-                <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-slate-200/70">
-                  <p className="text-lg font-extrabold text-[#B4833E]">38+</p>
-                  <p className="text-[11px] font-medium text-slate-500">Mapped Skills</p>
-                </div>
-                <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-slate-200/70">
-                  <p className="text-lg font-extrabold text-[#0B132B]">PDF</p>
-                  <p className="text-[11px] font-medium text-slate-500">Resume + Report</p>
-                </div>
+              <div className="absolute top-12 -right-3 sm:-right-6 z-20 px-3.5 py-2 rounded-xl bg-white text-[#0B132B] shadow-xl border border-[#D4A853]/40 flex items-center gap-2 animate-float-delayed">
+                <FileText className="w-4 h-4 text-[#B4833E]" />
+                <span className="text-xs font-bold">AI Resume Check</span>
+              </div>
+
+              <div className="absolute bottom-12 -left-4 sm:-left-6 z-20 px-3.5 py-2 rounded-xl bg-white text-[#0B132B] shadow-xl border border-[#D4A853]/40 flex items-center gap-2 animate-float-delayed">
+                <Map className="w-4 h-4 text-[#B4833E]" />
+                <span className="text-xs font-bold">Smart Roadmap</span>
+              </div>
+
+              <div className="absolute -bottom-2 right-2 sm:right-6 z-20 px-3.5 py-2 rounded-xl bg-white text-[#0B132B] shadow-xl border border-[#D4A853]/40 flex items-center gap-2 animate-float">
+                <Mic className="w-4 h-4 text-[#B4833E]" />
+                <span className="text-xs font-bold">Mock Interviews</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Career Tracks Directory */}
-      <section id="tracks" className="py-10 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Seeded Career Tracks & Skill Maps
-            </p>
-            <Link
-              to="/explore-careers"
-              className="text-xs font-bold text-[#B4833E] hover:text-[#0B132B] inline-flex items-center gap-1 transition-colors"
-            >
-              Browse Career Explorer <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-          <div className="flex flex-wrap gap-2.5">
-            {careerTracks.map((track) => (
+      {/* Smooth Infinite Career Tracks Marquee */}
+      <section id="tracks" className="py-6 bg-white border-b border-slate-200 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3 flex items-center justify-between">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            Explore Career Tracks
+          </span>
+          <Link
+            to="/explore-careers"
+            className="text-xs font-bold text-[#B4833E] hover:text-[#0B132B] inline-flex items-center gap-1 transition-colors"
+          >
+            View All <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="relative flex overflow-hidden">
+          <div className="animate-marquee gap-3 py-1">
+            {[...careerTracks, ...careerTracks].map((track, i) => (
               <Link
-                key={track}
+                key={`${track}-${i}`}
                 to="/explore-careers"
-                className="px-3.5 py-2 rounded-xl bg-[#FAF9F6] hover:bg-[#0B132B] border border-slate-200 hover:border-[#0B132B] text-xs font-semibold text-slate-700 hover:text-white transition-colors"
+                className="shrink-0 px-4 py-2 rounded-xl bg-[#FAF9F6] hover:bg-[#0B132B] border border-slate-200 hover:border-[#0B132B] text-xs font-semibold text-slate-700 hover:text-[#E2B866] transition-colors"
               >
                 {track}
               </Link>
@@ -262,97 +281,42 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* Asymmetric Bento Capabilities Grid */}
+      {/* Hover-Animated Capabilities Grid */}
       <section id="capabilities" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="max-w-2xl mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="text-xs font-bold uppercase tracking-wider text-[#B4833E]">
-            Integrated Modules
+            360° Readiness Ecosystem
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B132B] mt-2">
-            Built Around Real Preparation, Not Guesswork
+            Everything Connected in One Platform
           </h2>
           <p className="text-sm sm:text-base text-slate-600 mt-3">
-            Every assessment, roadmap task, resume check, and mock interview feeds directly into your
-            student profile.
+            Every quiz, roadmap milestone, resume scan, and mock interview updates your real Career
+            Readiness Score.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-6 gap-6">
-          {/* Wide Card 1 */}
-          <div className="md:col-span-3 rounded-2xl bg-white border border-slate-200 p-7 shadow-sm hover:border-[#B4833E]/60 transition">
-            <div className="w-11 h-11 rounded-xl bg-[#0B132B] text-[#E2B866] flex items-center justify-center mb-5">
-              <Compass className="w-5 h-5" />
-            </div>
-            <h3 className="text-xl font-bold text-[#0B132B]">Career Explorer & AI Finder</h3>
-            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              Compare required technical skills, tools, soft skills, and portfolio project ideas
-              across 10+ careers—or take the interest questionnaire for Gemini-explained options.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
-              <span className="px-2.5 py-1 rounded-lg bg-[#FAF9F6] border border-slate-200">Must-Have vs Additional Skills</span>
-              <span className="px-2.5 py-1 rounded-lg bg-[#FAF9F6] border border-slate-200">Example Projects</span>
-            </div>
-          </div>
-
-          {/* Wide Card 2 */}
-          <div className="md:col-span-3 rounded-2xl bg-white border border-slate-200 p-7 shadow-sm hover:border-[#B4833E]/60 transition">
-            <div className="w-11 h-11 rounded-xl bg-[#0B132B] text-[#E2B866] flex items-center justify-center mb-5">
-              <ClipboardCheck className="w-5 h-5" />
-            </div>
-            <h3 className="text-xl font-bold text-[#0B132B]">Skill Assessments & Gap Analysis</h3>
-            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              Take Beginner, Intermediate, and Advanced quizzes—curated or AI-generated—with
-              backend-verified scoring, answer explanations, and automatic skill gap tracking.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
-              <span className="px-2.5 py-1 rounded-lg bg-[#FAF9F6] border border-slate-200">MCQ, Multi-Select & Scenario</span>
-              <span className="px-2.5 py-1 rounded-lg bg-[#FAF9F6] border border-slate-200">Retake & Highest Score</span>
-            </div>
-          </div>
-
-          {/* 4 Standard Cards */}
-          {[
-            {
-              icon: Map,
-              title: 'Personalized Roadmaps',
-              desc: 'Stage-by-stage study plans prioritized around your missing skills with verified official docs.',
-            },
-            {
-              icon: FileText,
-              title: 'AI Resume Analyzer',
-              desc: 'Upload your PDF resume for real text extraction, missing skill alerts, and job description matching.',
-            },
-            {
-              icon: Mic,
-              title: 'AI Mock Interviews',
-              desc: 'Practice Technical, HR, Behavioral, and Scenario questions with rubric-based feedback.',
-            },
-            {
-              icon: Briefcase,
-              title: 'Job Matches & Tracker',
-              desc: 'See jobs ranked by skill overlap and track applications from Interested to Selected.',
-            },
-          ].map((card) => {
-            const Icon = card.icon;
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {capabilities.map((item) => {
+            const Icon = item.icon;
             return (
               <div
-                key={card.title}
-                className="md:col-span-3 lg:col-span-3 xl:col-span-3 rounded-2xl bg-white border border-slate-200 p-6 shadow-sm hover:border-[#B4833E]/60 transition flex items-start gap-4"
+                key={item.title}
+                className="group relative rounded-2xl bg-white border border-slate-200 p-7 shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-[#D4A853]/60 transition-all duration-300 overflow-hidden"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#FAF9F6] border border-slate-200 text-[#0B132B] flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-[#0B132B] text-[#E2B866] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
                   <Icon className="w-5 h-5" />
                 </div>
-                <div>
-                  <h3 className="text-base font-bold text-[#0B132B]">{card.title}</h3>
-                  <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">{card.desc}</p>
-                </div>
+                <h3 className="text-lg font-bold text-[#0B132B]">{item.title}</h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{item.desc}</p>
+                <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-[#0B132B] to-[#D4A853] group-hover:w-full transition-all duration-300" />
               </div>
             );
           })}
         </div>
       </section>
 
-      {/* 4-Step Workflow */}
+      {/* 4-Step Animated Journey */}
       <section id="workflow" className="py-20 bg-white border-y border-slate-200 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
@@ -360,7 +324,7 @@ export const LandingPage = () => {
               How It Works
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B132B] mt-2">
-              A Clear Four-Step Preparation Loop
+              Four Steps From Exploration to Offers
             </h2>
           </div>
 
@@ -368,15 +332,22 @@ export const LandingPage = () => {
             {workflowSteps.map((s) => {
               const Icon = s.icon;
               return (
-                <div key={s.step} className="p-6 rounded-2xl bg-[#FAF9F6] border border-slate-200">
+                <div
+                  key={s.step}
+                  className="group p-6 rounded-2xl bg-[#FAF9F6] border border-slate-200 hover:bg-[#0B132B] hover:border-[#0B132B] transition-all duration-300"
+                >
                   <div className="flex items-center justify-between mb-4">
-                    <span className="px-2.5 py-1 rounded-lg bg-[#0B132B] text-[#E2B866] text-xs font-extrabold">
+                    <span className="px-2.5 py-1 rounded-lg bg-[#0B132B] group-hover:bg-[#D4A853] text-[#E2B866] group-hover:text-[#0B132B] text-xs font-extrabold transition-colors">
                       STEP {s.step}
                     </span>
-                    <Icon className="w-5 h-5 text-[#B4833E]" />
+                    <Icon className="w-5 h-5 text-[#B4833E] group-hover:text-[#E2B866] transition-colors" />
                   </div>
-                  <h3 className="text-base font-bold text-[#0B132B]">{s.title}</h3>
-                  <p className="text-sm text-slate-600 mt-2 leading-relaxed">{s.desc}</p>
+                  <h3 className="text-base font-bold text-[#0B132B] group-hover:text-white transition-colors">
+                    {s.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 group-hover:text-slate-300 mt-2 leading-relaxed transition-colors">
+                    {s.desc}
+                  </p>
                 </div>
               );
             })}
@@ -395,13 +366,13 @@ export const LandingPage = () => {
               Turn Career Uncertainty Into a Measurable Plan
             </h2>
             <p className="text-sm sm:text-base text-slate-300 mt-2.5">
-              Register as a student to track your skills, roadmaps, resume score, and job applications.
+              Create your free student account to track your skills, roadmaps, resume score, and job applications.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link
               to="/register"
-              className="px-6 py-3.5 rounded-xl bg-[#D4A853] hover:bg-[#C3963F] text-[#0B132B] font-bold text-sm transition text-center"
+              className="px-6 py-3.5 rounded-xl bg-[#D4A853] hover:bg-[#C3963F] text-[#0B132B] font-bold text-sm transition-all hover:scale-[1.02] text-center"
             >
               Create Student Account
             </Link>
