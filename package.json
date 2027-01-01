@@ -1,0 +1,14 @@
+{
+  "name": "career-360-ai",
+  "version": "1.0.0",
+  "description": "Career 360 AI - AI-Powered Career Guidance, Skill Assessment and Job Readiness Platform",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed",
+    "test:backend": "npm --prefix backend test",
+    "build:frontend": "npm --prefix frontend run build"
+  }
+}
