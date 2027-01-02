@@ -62,22 +62,24 @@ export const Badge = ({ children, variant = 'blue' }) => {
   );
 };
 
-export const StatCard = ({ title, value, subtitle, icon: Icon, color = 'blue' }) => {
+export const StatCard = ({ title, value, subtitle, icon: Icon, color = 'navy' }) => {
   const colors = {
+    navy: 'bg-[#0B132B] text-[#E2B866]',
+    gold: 'bg-[#D4A853]/15 text-[#B4833E]',
     blue: 'bg-blue-50 text-blue-600',
     purple: 'bg-violet-50 text-violet-600',
-    green: 'bg-emerald-50 text-emerald-600',
-    amber: 'bg-amber-50 text-amber-600',
+    green: 'bg-emerald-50 text-emerald-700',
+    amber: 'bg-amber-50 text-amber-700',
   };
   return (
-    <div className="card-surface p-5 flex items-start justify-between gap-4">
+    <div className="card-surface p-5 flex items-start justify-between gap-4 hover:border-[#D4A853]/50 transition-colors">
       <div>
-        <p className="text-xs font-medium uppercase tracking-wider text-slate-500">{title}</p>
-        <p className="text-2xl font-bold text-slate-900 mt-1">{value}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{title}</p>
+        <p className="text-2xl font-extrabold text-[#0B132B] mt-1">{value}</p>
         {subtitle && <p className="text-xs text-slate-500 mt-1">{subtitle}</p>}
       </div>
       {Icon && (
-        <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${colors[color] || colors.blue}`}>
+        <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${colors[color] || colors.navy}`}>
           <Icon className="w-5 h-5" />
         </div>
       )}

@@ -10,7 +10,6 @@ import {
   CartesianGrid,
 } from 'recharts';
 import {
-  Compass,
   Award,
   CheckCircle2,
   BookOpen,
@@ -20,6 +19,7 @@ import {
   Briefcase,
   ArrowRight,
   Clock,
+  Sparkles,
 } from 'lucide-react';
 import api from '../services/api';
 import { LoadingSpinner, ErrorAlert, StatCard, Badge } from '../components/UI';
@@ -50,36 +50,65 @@ export const StudentDashboard = () => {
   if (error) return <ErrorAlert message={error} onRetry={fetchDashboard} />;
   if (!data) return null;
 
-  const { student, readiness, quizPerformance, resumeStatus, latestInterview, roadmapProgress, recommendedJobs, recentActivities } = data;
+  const {
+    student,
+    readiness,
+    quizPerformance,
+    resumeStatus,
+    latestInterview,
+    roadmapProgress,
+    recommendedJobs,
+    recentActivities,
+  } = data;
   const skills = readiness.skillCounts;
 
   return (
     <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 p-6 sm:p-8 text-white shadow-md">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      {/* Midnight Navy & Gold Header Banner */}
+      <div className="relative overflow-hidden rounded-2xl bg-[#0B132B] p-6 sm:p-8 text-white shadow-lg border border-[#D4A853]/30">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 12% 20%, #D4A853 0%, transparent 45%), radial-gradient(circle at 90% 80%, #1E3A8A 0%, transparent 45%)',
+          }}
+        />
+        <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-100">
-              Student Dashboard
-            </p>
-            <h1 className="text-2xl sm:text-3xl font-bold mt-1">Welcome back, {student.name}!</h1>
-            <p className="text-sm text-blue-100 mt-1.5">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#D4A853]/40 text-[#E2B866] text-[11px] font-bold uppercase tracking-wider">
+              <Sparkles className="w-3 h-3" /> Student Dashboard
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight text-white">
+              Welcome back, <span className="text-[#E2B866]">{student.name}</span>!
+            </h1>
+            <p className="text-sm text-slate-300 mt-1.5">
               {student.selectedCareer ? (
                 <>
-                  Target Career: <span className="font-semibold text-white">{student.selectedCareer.name}</span> ({student.selectedCareer.category})
+                  Target Career:{' '}
+                  <span className="font-semibold text-white">{student.selectedCareer.name}</span>{' '}
+                  <span className="text-slate-400">({student.selectedCareer.category})</span>
                 </>
               ) : (
                 'You have not selected a target career yet. Explore careers or take the Career Finder questionnaire.'
               )}
             </p>
           </div>
-          <div className="flex items-center gap-4 bg-white/15 backdrop-blur rounded-2xl px-5 py-4 shrink-0">
+
+          <div className="flex items-center gap-5 bg-white/10 backdrop-blur-md border border-[#D4A853]/35 rounded-2xl px-5 py-4 shrink-0">
             <div>
-              <p className="text-xs text-blue-100 font-medium">Readiness Score</p>
-              <p className="text-3xl font-extrabold">{readiness.overallScore}<span className="text-base font-normal text-blue-200">/100</span></p>
-              <p className="text-[10px] text-blue-100 mt-0.5">Estimated indicator</p>
+              <p className="text-xs text-[#E2B866] font-semibold uppercase tracking-wider">
+                Readiness Score
+              </p>
+              <p className="text-3xl font-extrabold text-white mt-0.5">
+                {readiness.overallScore}
+                <span className="text-base font-normal text-slate-300">/100</span>
+              </p>
+              <p className="text-[10px] text-slate-300 mt-0.5">Estimated indicator</p>
             </div>
-            <Link to={student.selectedCareer ? '/progress' : '/careers'} className="px-3.5 py-2 rounded-xl bg-white text-blue-700 text-xs font-bold hover:bg-blue-50 transition">
+            <Link
+              to={student.selectedCareer ? '/progress' : '/careers'}
+              className="px-4 py-2.5 rounded-xl bg-[#D4A853] hover:bg-[#C3963F] text-[#0B132B] text-xs font-bold transition shadow-sm"
+            >
               {student.selectedCareer ? 'Full Report' : 'Select Career'}
             </Link>
           </div>
@@ -93,14 +122,14 @@ export const StudentDashboard = () => {
           value={skills.totalRequiredSkills}
           subtitle={`${skills.masteredCount} mastered • ${skills.learningCount} learning`}
           icon={Award}
-          color="blue"
+          color="navy"
         />
         <StatCard
           title="Missing Skills"
           value={skills.missingCount}
           subtitle="Needs assessment or study"
           icon={AlertTriangle}
-          color="amber"
+          color="gold"
         />
         <StatCard
           title="Quiz Average"
@@ -118,30 +147,39 @@ export const StudentDashboard = () => {
               : 'No roadmap generated yet'
           }
           icon={BookOpen}
-          color="purple"
+          color="navy"
         />
       </div>
 
-      {/* Charts & Breakdown */}
+      {/* Charts & Status Cards */}
       <div className="grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 card-surface p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Career Readiness Breakdown</h2>
-              <p className="text-xs text-slate-500">{readiness.disclaimer}</p>
+              <h2 className="text-base font-bold text-[#0B132B]">Career Readiness Breakdown</h2>
+              <p className="text-xs text-slate-500 mt-0.5">{readiness.disclaimer}</p>
             </div>
-            <Link to="/skill-analysis" className="text-xs font-semibold text-blue-600 hover:underline flex items-center gap-1">
+            <Link
+              to="/skill-analysis"
+              className="text-xs font-bold text-[#B4833E] hover:text-[#0B132B] flex items-center gap-1 transition-colors"
+            >
               Skill Gaps <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
+
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={readiness.breakdown} layout="vertical" margin={{ left: 20, right: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 12 }} />
-                <YAxis dataKey="category" type="category" width={155} tick={{ fontSize: 11 }} />
+                <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 12, fill: '#475569' }} />
+                <YAxis
+                  dataKey="category"
+                  type="category"
+                  width={160}
+                  tick={{ fontSize: 11, fill: '#0B132B', fontWeight: 500 }}
+                />
                 <Tooltip />
-                <Bar dataKey="score" name="Score (%)" fill="#4f46e5" radius={[0, 6, 6, 0]} />
+                <Bar dataKey="score" name="Score (%)" fill="#0B132B" radius={[0, 6, 6, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -149,58 +187,62 @@ export const StudentDashboard = () => {
 
         {/* Status Cards */}
         <div className="space-y-4">
-          <div className="card-surface p-5">
+          <div className="card-surface p-5 hover:border-[#D4A853]/60 transition">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <FileText className="w-5 h-5 text-blue-600" />
-                <h3 className="text-sm font-bold text-slate-900">Resume Analysis</h3>
+                <div className="w-9 h-9 rounded-xl bg-[#0B132B] text-[#E2B866] flex items-center justify-center">
+                  <FileText className="w-4 h-4" />
+                </div>
+                <h3 className="text-sm font-bold text-[#0B132B]">Resume Analysis</h3>
               </div>
               <Badge variant={resumeStatus.analyzed ? 'green' : 'slate'}>
                 {resumeStatus.analyzed ? `${resumeStatus.score}/100` : 'Pending'}
               </Badge>
             </div>
-            <p className="text-xs text-slate-500 mt-2">
+            <p className="text-xs text-slate-500 mt-2.5">
               {resumeStatus.analyzed
                 ? `Latest file: ${resumeStatus.fileName}`
                 : 'Upload your PDF resume for AI feedback and job matching.'}
             </p>
             <Link
               to={resumeStatus.analyzed ? `/resume-report/${resumeStatus.analysisId}` : '/resume-analyzer'}
-              className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline"
+              className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#B4833E] hover:text-[#0B132B] transition-colors"
             >
               {resumeStatus.analyzed ? 'View Report' : 'Analyze Resume'} <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="card-surface p-5">
+          <div className="card-surface p-5 hover:border-[#D4A853]/60 transition">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <Mic className="w-5 h-5 text-violet-600" />
-                <h3 className="text-sm font-bold text-slate-900">Mock Interview</h3>
+                <div className="w-9 h-9 rounded-xl bg-[#0B132B] text-[#E2B866] flex items-center justify-center">
+                  <Mic className="w-4 h-4" />
+                </div>
+                <h3 className="text-sm font-bold text-[#0B132B]">Mock Interview</h3>
               </div>
-              <Badge variant={latestInterview ? 'purple' : 'slate'}>
+              <Badge variant={latestInterview ? 'amber' : 'slate'}>
                 {latestInterview ? `${latestInterview.score}/100` : 'Not Taken'}
               </Badge>
             </div>
-            <p className="text-xs text-slate-500 mt-2">
+            <p className="text-xs text-slate-500 mt-2.5">
               {latestInterview
                 ? `Latest: ${latestInterview.roleTitle}`
                 : 'Practice AI-evaluated technical and HR interview questions.'}
             </p>
             <Link
               to={latestInterview ? `/interview-report/${latestInterview._id}` : '/mock-interview'}
-              className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-violet-600 hover:underline"
+              className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#B4833E] hover:text-[#0B132B] transition-colors"
             >
               {latestInterview ? 'View Latest Report' : 'Start Practice'} <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           <div className="card-surface p-5">
-            <h3 className="text-sm font-bold text-slate-900 mb-2">Next Recommended Actions</h3>
-            <ul className="space-y-1.5 text-xs text-slate-600">
+            <h3 className="text-sm font-bold text-[#0B132B] mb-2.5">Next Recommended Actions</h3>
+            <ul className="space-y-2 text-xs text-slate-600">
               {readiness.suggestions.slice(0, 3).map((s, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B4833E] mt-1.5 shrink-0" />
                   <span>{s}</span>
                 </li>
               ))}
@@ -213,11 +255,11 @@ export const StudentDashboard = () => {
       <div className="grid lg:grid-cols-2 gap-6">
         <div className="card-surface p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-blue-600" />
+            <h2 className="text-base font-bold text-[#0B132B] flex items-center gap-2">
+              <Briefcase className="w-4 h-4 text-[#B4833E]" />
               Job Recommendations
             </h2>
-            <Link to="/jobs" className="text-xs font-semibold text-blue-600 hover:underline">
+            <Link to="/jobs" className="text-xs font-bold text-[#B4833E] hover:text-[#0B132B]">
               View All
             </Link>
           </div>
@@ -229,14 +271,16 @@ export const StudentDashboard = () => {
                 <Link
                   key={job._id}
                   to={`/jobs/${job._id}`}
-                  className="block p-3.5 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/30 transition"
+                  className="block p-3.5 rounded-xl border border-slate-200/80 bg-[#FAF9F6] hover:border-[#D4A853] transition"
                 >
                   <div className="flex justify-between items-start gap-2">
                     <div>
-                      <p className="text-sm font-semibold text-slate-900">{job.title}</p>
-                      <p className="text-xs text-slate-500">{job.company} • {job.location}</p>
+                      <p className="text-sm font-bold text-[#0B132B]">{job.title}</p>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        {job.company} • {job.location}
+                      </p>
                     </div>
-                    <Badge variant="blue">{job.experienceLevel}</Badge>
+                    <Badge variant="amber">{job.experienceLevel}</Badge>
                   </div>
                 </Link>
               ))}
@@ -246,22 +290,22 @@ export const StudentDashboard = () => {
 
         <div className="card-surface p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Clock className="w-4 h-4 text-violet-600" />
+            <h2 className="text-base font-bold text-[#0B132B] flex items-center gap-2">
+              <Clock className="w-4 h-4 text-[#B4833E]" />
               Recent Activity
             </h2>
-            <Link to="/progress" className="text-xs font-semibold text-blue-600 hover:underline">
+            <Link to="/progress" className="text-xs font-bold text-[#B4833E] hover:text-[#0B132B]">
               History
             </Link>
           </div>
           {recentActivities.length === 0 ? (
             <div className="text-sm text-slate-500 py-6 text-center">
               No activity recorded yet. Start by exploring{' '}
-              <Link to="/careers" className="text-blue-600 font-semibold underline">
+              <Link to="/careers" className="text-[#B4833E] font-bold underline">
                 Careers
               </Link>{' '}
               or taking a{' '}
-              <Link to="/assessments" className="text-blue-600 font-semibold underline">
+              <Link to="/assessments" className="text-[#B4833E] font-bold underline">
                 Skill Quiz
               </Link>
               .
@@ -272,9 +316,9 @@ export const StudentDashboard = () => {
                 <Link
                   key={idx}
                   to={act.link}
-                  className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100 transition"
+                  className="flex items-center justify-between p-3 rounded-xl bg-[#FAF9F6] border border-slate-200/70 hover:border-[#D4A853] transition"
                 >
-                  <span className="text-sm font-medium text-slate-800">{act.title}</span>
+                  <span className="text-sm font-semibold text-[#0B132B]">{act.title}</span>
                   <span className="text-xs text-slate-400">
                     {new Date(act.date).toLocaleDateString()}
                   </span>
