@@ -57,6 +57,20 @@
   }
 }
 
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradientShift 12s ease infinite;
+}
+
 .animate-float {
   animation: floatY 4.5s ease-in-out infinite;
 }
